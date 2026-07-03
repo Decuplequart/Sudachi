@@ -6,7 +6,8 @@ out/
 # Windows
 *.exe
 *.pdb
-*.obj
+*.txt
+*.bms
 
 # Linux
 *.o
