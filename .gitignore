@@ -1,26 +1,30 @@
-# build系
-build/
-bin/
-out/
-
-# Windows
-*.exe
-*.pdb
-*.txt
-*.bms
-
-# Linux
-*.o
-a.out
-
 # CMake
-CMakeFiles/
-CMakeCache.txt
+build/
+
+# Visual Studio
+.vs/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.sln
+
+# コンパイル生成物
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.out
+
+# デバッグ情報
+*.pdb
 
 # エディタ
 .vscode/
 .idea/
 
-# OS
-.DS_Store
+# OSゴミ
 Thumbs.db
+.DS_Store
