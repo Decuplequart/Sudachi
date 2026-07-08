@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 
 //タイトル、BPM、TOTALを表示するだけ
 int main(){
