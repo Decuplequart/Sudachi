@@ -3,7 +3,7 @@
 
 int main(){
     std::string line = "#BPM 250";
-    std::string key = "#BPM";
+    std::string key = "#BPM ";
     std::string text;
 
     size_t pos = line.find("#BPM");
