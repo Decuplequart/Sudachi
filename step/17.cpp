@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -9,11 +10,11 @@ struct Note{
 };
 
 int main(){
-    std::vector<std::string> data = {
-    "#00111:0100",
-    "#00112:0001",
-    "#00211:0010"
-    };
+    std::ifstream bmsFile("test.bms");
+    if(!bmsFile.is_open()){
+        std::cout << "File couldn't open" << std::endl;
+        return 1;
+    }
     std::vector<Note> notes;
     for(const auto& line : data){
         std::string measure_str = line.substr(1, 3);
