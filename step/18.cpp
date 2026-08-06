@@ -19,8 +19,16 @@ int channel2Lane(int channel){
     return channel - 10;
 }
 
-void parseTitle(
+std::string parseTitle(const std::string& line){
+    return line.substr(line.find(" ") + 1);
+}
+
+double parseBPM(
+    const std::string& line
 ){
+    return std::stod(
+        line.substr(line.find(" ") + 1)
+    );
 }
 
 void parseChart(
@@ -38,9 +46,9 @@ void parseChart(
     int objTime = measureTime / (notes_str.length() / 2);
     int measureOffset = (measure - 1) * measureTime;
 
-    for(int i = 0; i < notes_str.length(); i += 2){
+    for (int i = 0; i < notes_str.length(); i += 2){
         temp = notes_str.substr(i, 2);
-        if(temp != "00"){
+        if (temp != "00"){
             notes.push_back({measure, channel2Lane(channel), measureOffset + i / 2 * objTime});
         }
     }
@@ -58,19 +66,19 @@ int main(){
         size_t find_title = line.find("#TITLE ");
         size_t find_bpm = line.find("#BPM");
         size_t find_chart = line.find(":");
-        if(find_title != std::string::npos){//タイトルが見つかった場合の動き
-            song.title = line.substr(line.find(" ") + 1);
+        if(find_title != std::string::npos){ // タイトルが見つかった場合の動き
+            song.title = parseTitle(line);
             std::cout << "TITLE: " << song.title << std::endl;
         }
-        if(find_bpm != std::string::npos){//BPNが見つかったときの動き
-            song.bpm = std::stoi(line.substr(line.find(" ") + 1));
+        if(find_bpm != std::string::npos){ // BPMが見つかったときの動き
+            song.bpm = parseBPM(line);
             std::cout << "BPM: " << song.bpm << std::endl;
         }
-        if(find_chart != std::string::npos){//譜面が見つかったときの動き
+        if(find_chart != std::string::npos){ // 譜面が見つかったときの動き
             parseChart(line, song.notes);
         }
     }
-    for(const auto& note : song.notes){
+    for(const auto &note : song.notes){
         std::cout << "measure: " << note.measure << ", lane: " << note.lane << ", timing: " << note.timing << std::endl;
     }
     return 0;
